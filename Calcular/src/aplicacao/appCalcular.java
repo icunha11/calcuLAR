@@ -2,7 +2,6 @@ package aplicacao;
 
 import java.util.Arrays;
 import java.util.List;
-
 import modelo.Profissional;
 import modelo.Revestimento;
 import modelo.Rodape;
@@ -74,5 +73,21 @@ public class appCalcular {
 		} catch (IllegalArgumentException e) {
 			System.out.println("Erro esperado (nota inválida): " + e.getMessage());
 		}
-	}
-}
+
+		System.out.println("---Calculadora de orçamento ---");
+		System.out.println("Área de 4 x 5: " + calc.calcularArea(4, 5));
+		System.out.println("Orçamento do João (piso 4 x 5): " + calc.calcularOrcamento(joao, TipoServico.REVESTIMENTO, 4, 5));
+
+		Profissional maria = new Profissional("2", "Maria", "71988880000", "maria@email.com", "Pintora", "Salvador");
+		maria.definirPreco(TipoServico.PINTURA, 30.0);
+		List<Profissional> todos = Arrays.asList(joao, maria);
+		System.out.println("Quem faz revestimento: " +calc.listarProfissionais(todos, TipoServico.REVESTIMENTO));
+		System.out.println("Quem faz pintura: " + calc.listarProfissionais(todos, TipoServico.PINTURA));
+
+		try {
+
+			   calc.calcularOrcamento(maria, TipoServico.REVESTIMENTO, 4, 5);
+	}      catch (IllegalArgumentException e) {
+		          System.out.println("Erro esperado:" + e.getMessage());
+	}			  
+}   }
