@@ -1,5 +1,7 @@
 package modelo;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,5 +20,16 @@ public class ListaMateriais {
                   }
                   return texto;
 
+                
                 }
-            }
+
+                public String gerarLinkWhatsApp(Cliente cliente) {
+                        if (itens.isEmpty()) {
+                                  throw new IllegalStateException("A lista de materiais está vazia");
+                        
+                        }
+                        String telefone = cliente.getTelefone().replaceAll("[^0-9]", "");
+                        String textoCodificado = URLEncoder.encode(gerarTexto(), StandardCharsets.UTF_8).replace("+", "%20");
+                        return "https://wa.me/55" + telefone + "?text=" + textoCodificado;
+                    }
+                }                
