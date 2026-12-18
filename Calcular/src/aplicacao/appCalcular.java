@@ -2,6 +2,8 @@ package aplicacao;
 
 import java.util.Arrays;
 import java.util.List;
+import modelo.Cliente;
+import modelo.ListaMateriais;
 import modelo.Profissional;
 import modelo.Revestimento;
 import modelo.Rodape;
@@ -89,5 +91,23 @@ public class appCalcular {
 			   calc.calcularOrcamento(maria, TipoServico.REVESTIMENTO, 4, 5);
 	}      catch (IllegalArgumentException e) {
 		          System.out.println("Erro esperado:" + e.getMessage());
-	}			  
+	}
+
+
+	System.out.println("--- Lista de materiais ---");
+	Cliente ana = new Cliente("3", "Ana", "(71) 99999-0000", "ana@email.com", "Rua das Flores, 10");
+	ListaMateriais lista = new ListaMateriais();
+	lista.adicionarItem("Argamassa ACIII", "5 sacos");
+	lista.adicionarItem("Rejunte cinza", "2kg");
+	lista.adicionarItem("Espancadores 3mm", " 1 pacote");
+	System.out.println("Link: " + lista.gerarLinkWhatsApp(ana));
+	try {
+	     
+	        new ListaMateriais().gerarLinkWhatsApp(ana);
+	} catch (IllegalStateException e) {
+	         System.out.println("Erro esperado: " +e.getMessage());
+
+	}
+
+
 }   }
